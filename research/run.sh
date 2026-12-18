@@ -17,4 +17,5 @@ python placement.py
 python verify.py >results.txt
 python bounds.py >>results.txt
 python test_local.py >>results.txt
+python extension.py >extension.txt
 python figures.py

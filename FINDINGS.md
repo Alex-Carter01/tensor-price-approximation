@@ -1,5 +1,5 @@
 # Euclidean tensor price and finite-rank approximation
-**Findings from revision 2 · 17 December 2026 · Unreviewed**
+**Findings from revision 3 · 17 December 2026 · Not peer reviewed**
 
 A scalar price can help choose a layout when the geometry follows the network. It cannot reliably determine how much error a constrained network must incur. The cut spectra give stronger information.
 
@@ -20,9 +20,13 @@ The original 3,150 training records and 300 classification records were reproduc
 | ALS, 10 sweeps | 0.27548 | 0.01301 | 0.00088 |
 | Adam, 400 steps | 0.30454 | 0.03826 | 0.02736 |
 
-Loss means squared error on a complete unit-norm tensor. A factor-aware projection averaged 0.26063 and the mean lower bound was 0.25060. The two certificates coincide in 3,098 cases (88.5%). The remaining 402 have unresolved optima under this test. The optimizer comparison uses fixed budgets and does not measure speed. The smaller mean excess for ALS applies to the certified subset.
+Loss means squared error on a complete unit-norm tensor. A factor-aware projection averaged 0.26063 and the mean lower bound was 0.25060. The two certificates coincide in 3,098 cases (88.5%). Requiring selected cut sides to touch separate generating groups lets us multiply their retained masses. This raises the mean lower bound to 0.25383 and certifies 3,183 cases, leaving 317 open. On these 3,183 cases the direct, ALS and Adam excesses are 0.01564, 0.01276 and 0.03774. The optimizer comparison uses fixed budgets and does not measure speed. The smaller mean excess for ALS applies to the certified subset.
 
-Among 1,750 comparisons, bounds establish strictly lower optimal error for the tree in 292 and for the chain in 37. An overlap of bounds is inconclusive. At rank four only the central tree cut can bind. This is one reason to avoid extrapolating the tree result to larger tensors.
+Among 1,750 comparisons, bounds establish strictly lower optimal error for the tree in 292 and for the chain in 37 under the single-cut test. The product bound raises the chain count to 43 and leaves the tree count unchanged. An overlap of bounds is inconclusive. At rank four only the central tree cut can bind. This is one reason to avoid extrapolating the tree result to larger tensors.
+
+## Sensitivity
+
+Dense projections changed 833 of 3,500 archived direct losses by more than 1e-8. All differences above threshold occurred on fair targets. For chain pair ID 4 at rank two, equally valid local SVD choices give losses of 0.5 and 0.75. Equal weighting of families changes direct and ALS means to 0.27395 and 0.27264. The ordering therefore depends on aggregation.
 
 ## Choosing placements
 

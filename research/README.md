@@ -1,4 +1,4 @@
-# Tensor price supplement · revision 2
+# Tensor price supplement · revision 3
 
 Run from this directory with Python 3.12.16 and the versions in v1/requirements.txt. The original archive contents remain in v1. Reproduction overwrites result files in this working copy. Use a separate extraction for comparisons. PDF compilation uses a standard TeX Live installation with Latin Modern, amssymb, booktabs, fancyhdr, geometry, graphicx, hyperref and xcolor.
 
@@ -8,6 +8,7 @@ Run from this directory with Python 3.12.16 and the versions in v1/requirements.
     python test_local.py
     python verify.py
     python bounds.py
+    python extension.py
     cd .. && make figures && cd research
     cd .. && make paper
 
@@ -27,3 +28,9 @@ The eight main jobs run concurrently. To run sequentially remove both the backgr
 - figures.py generates both included vector figures. ../paper/paper.tex is the editable paper. ../FINDINGS.md summarizes the conclusions.
 
 The original and revised studies share data and code. This is a reproducibility check within the same workflow, not an independent replication.
+
+## Revision 3 additions
+
+Run `python extension.py >extension.txt` from this directory after generating cases.csv. The single-cut fields and historical summaries remain unchanged. The new extension.csv joins on group, tree, r and id. lo and hi are the original rational bounds. product_lo maximizes the independent-block lower bound over both orientations of each cut. The space-separated sides list the sites of one maximizing collection. Read this column as text to preserve leading zeros. An empty collection witnesses zero. improved compares product_lo to lo and certified compares it to hi using fractions.
+
+The dense column uses dense.py to construct targets separately and project full unfoldings in the original basis. difference is the absolute gap between dense and archived direct losses. The archived run used NumPy 2.3.5 with OpenBLAS 0.3.30. An implementation may choose a different subspace at a tied cutoff. Verification compares the exact fields and checks feasibility and the tail bounds for fresh dense fits. It also tests two optimal local choices on pair ID 4. In extension.txt the condition True denotes all fair strengths and False covers mixed and reversed assignments.

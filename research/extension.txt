@@ -1,0 +1,11 @@
+Certified 3183 open 317 wins [43, 292]
+Mean lower bound 0.25383362857142855
+Direct differences over 1e-8 833 max 0.3539696765057051
+ fair      svd    dense    als10  loss400
+False 0.082657 0.082657 0.105852 0.148302
+ True 0.520657 0.519806 0.491370 0.503386
+Equal family weights {'svd': 0.2739491532630899, 'als10': 0.27264431541432266}
+Extended mean excess svd        0.015641
+als10      0.012761
+loss400    0.037741
+dtype: float64

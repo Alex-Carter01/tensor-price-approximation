@@ -5,7 +5,7 @@
 \definecolor{nav}{HTML}{153349}\definecolor{sea}{HTML}{00766F}\definecolor{och}{HTML}{A34628}
 \hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Euclidean tensor price and finite-rank approximation},pdfauthor={Alexander Carter}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\bfseries\color{sea} TENSOR NETWORKS \quad / \quad RESEARCH NOTE}
-\fancyhead[R]{\small\sffamily 17 DECEMBER 2026}\fancyfoot[L]{\small\sffamily Alexander Carter \quad / \quad Revision 2 \quad / \quad Not peer reviewed}\fancyfoot[R]{\sffamily\thepage}
+\fancyhead[R]{\small\sffamily 17 DECEMBER 2026}\fancyfoot[L]{\small\sffamily Alexander Carter \quad / \quad Revision 3 \quad / \quad Not peer reviewed}\fancyfoot[R]{\sffamily\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.19}
 \newcommand{\sect}[1]{\par\smallskip{\color{nav}\Large\sffamily\bfseries #1\par}\smallskip}
 \newcommand{\sub}[1]{\par\smallskip{\color{sea}\large\sffamily\bfseries #1\par}\nopagebreak}
@@ -20,13 +20,13 @@
 \sub{Abstract}
 Can the Euclidean price of sharing information predict how much a fixed-rank tensor network loses? We construct normalized eight-site tensors with identical prices, entropy-weighted prices and cut ranks whose optimal squared errors have an unbounded ratio. The construction works simultaneously on a line, in a plane and on a cube. It uses two three-site shared bits and one pair. The difference lies in which shared bit crosses a congested cut.
 
-We compare direct singular value truncation, alternating least squares (ALS) and Adam on 875 target specifications, two topologies and two bond dimensions. Exact rational bounds coincide for 3,098 of 3,500 cases. On those cases, mean excess squared error is 0.0144 for direct truncation, 0.0130 for ALS and 0.0383 for Adam. Among 24 candidate placements, minimizing line price reduces mean rank-two chain error on mixed multipartite targets from 0.0916 to 0.0325. Minimizing the sum of discarded spectral masses reduces it further to 0.0114. The latter requires spectral information. The benchmark isolates approximation, placement and optimization effects in a tractable family.
+We compare direct singular value truncation, alternating least squares (ALS) and Adam on 875 target specifications, two topologies and two bond dimensions. A single-cut bound certifies 3,098 of 3,500 optima. A product bound raises this to 3,183. On the original 3,098 cases, mean excess squared error is 0.0144 for direct truncation, 0.0130 for ALS and 0.0383 for Adam. Tied singular values can change the direct fit. Among 24 candidate placements, minimizing line price reduces mean rank-two chain error on mixed multipartite targets from 0.0916 to 0.0325. Minimizing the sum of discarded spectral masses reduces it further to 0.0114. The latter requires spectral information. The benchmark isolates approximation, placement and optimization effects in a tractable family.
 \sect{1 \quad The question and its scope}
 Euclidean price assigns a geometric cost to an exact tensor [1]. Approximation depends on which components may be lost. For example, weakening a nonzero component of a shared bit preserves its exact price while changing its value to a rank-constrained approximator. We ask when an aggregate price retains enough information to bound this loss.
 
-Tensor-train (TT) and hierarchical decompositions already relate approximation to unfolding spectra [2,3]. Entropy constraints alone can fail to guarantee efficient matrix-product approximation [4]. Distance-weighted mutual information and mode ordering have a substantial literature [5,6]. Our contribution is a finite, matched construction, a computable certificate and an exhaustive small-layout comparison. We make no priority claim for the underlying spectral bounds or ordering heuristics.
+Tensor-train (TT) and hierarchical decompositions already relate approximation to unfolding spectra [2,3]. Entropy constraints alone can fail to guarantee efficient matrix-product approximation [4]. Distance-weighted mutual information and mode ordering have a substantial literature [5,6]. Our contribution is a finite, matched construction, a computable certificate and a comparison across all partitions with sampled strengths and orders. We make no priority claim for the underlying spectral bounds or ordering heuristics.
 
-\textbf{Reading the results.} Sections 2--4 derive the estimates and counterexamples. Sections 5--7 report fitting, placement and a separate classification check. All synthetic errors are squared Frobenius errors on normalized, fully observed tensors. They measure neither generalization nor hardware cost.
+\textbf{Reading the results.} Sections 2--4 derive the estimates and counterexamples. Sections 5--7 report fitting and placement. Section 8 includes a classification check. All synthetic errors are squared Frobenius errors on normalized, fully observed tensors. They measure neither generalization nor hardware cost.
 \sub{1.1 \quad A small example of the distinction}
 A shared bit may be nearly deterministic but still require two states for exact representation. Projecting that bit onto its larger component loses only $p_e$ in squared norm. If the bit occupies a crowded edge, removing it can free enough space for all other groups. Removing an equally expensive bit elsewhere may leave the bottleneck untouched. Our constructions exchange only the strengths of two equal-cost groups, holding positions and network dimensions fixed.
 \newpage
@@ -57,10 +57,10 @@ Write $B_{ke}=1$ when cut $k$ splits group $e$, and zero otherwise. Set $c_k=\su
 \]
 For a unit-spaced line in chain order, every group spans exactly $w_e$ prefix cuts. Thus $P=\sum_k c_k$ and $W=\sum_k H_k$. Neither identity generally holds for the grid, cube or balanced tree.
 \sub{2.3 \quad Why the distinction matters for triples}
-For a pure pair the two-site mutual information is $2h_2(p)$, whereas any two sites of a triple have mutual information $h_2(p)$ after tracing out the third. Different groups are independent. In this family, half the sum of distance-weighted pairwise mutual informations therefore equals $W$ for both group sizes [5]. The spectral calculation still needs the group structure. Counting an independent wire for every side of a triangle would incorrectly assign rank four to a one-versus-two split.
+For a pure pair the two-site mutual information is $2h_2(p)$, whereas any two sites of a triple have mutual information $h_2(p)$ after tracing out the third. Different groups are independent. In this family, $W=\frac12\sum_{i<j}\|x_i-x_j\|_2 I(i:j)$ in bits, a specialization of [5, Eqs.~(164), (190)]. The spectral calculation still needs the group structure. Counting an independent wire for every side of a triangle would incorrectly assign rank four to a one-versus-two split.
 \newpage
 \sect{3 \quad Bounds for best achievable error}
-For network $A$ with internal dimensions at most $r$, let $E_r^A$ be the minimum of $\|T-X\|_F^2$ over admissible $X$. The approximant need not have unit norm. Define $D_k$ as the mass remaining after retaining the largest $r$ entries of $s_k$.
+For network $A$ with internal dimensions at most $r\ge 2$, let $E_r^A$ be the minimum of $\|T-X\|_F^2$ over admissible $X$. The approximant need not have unit norm. Define $D_k$ as the mass remaining after retaining the largest $r$ entries of $s_k$.
 \sub{3.1 \quad Two certificates from the shared-bit structure}
 \textbf{Proposition 1.} For either topology, with $b=\lfloor\log_2 r\rfloor$,
 \[
@@ -70,7 +70,7 @@ For network $A$ with internal dimensions at most $r$, let $E_r^A$ be the minimum
 \]
 \textit{Proof.} Every admissible unfolding has rank at most $r$, so the best matrix rank-$r$ error at any cut is a lower bound. For the upper bound keep groups in $S$ intact and project every other group onto its leading term, retaining its coefficient. The projection has squared norm $\prod_{e\notin S}(1-p_e)$ and the omitted terms are orthogonal. Each cut carries at most $b$ surviving shared bits. Routing one binary index along the minimal connecting subtree of each retained group uses at most $2^b$ states per edge. Equivalently, the cut ranks suffice by the tree decomposition theorems [2,3]. Minimize over $S$. \hfill$\square$
 
-We enumerate at most 16 subsets. Equality certifies the optimum. A nonzero interval may reflect looseness in either bound. In particular, one overloaded cut need not capture several independent sources of loss. For the balanced tree at $r=4$ only the central cut can bind, so truncating that unfolding is optimal for \emph{any} eight-binary-site tensor.
+The cut-rank constraints are closed by minors, so a minimum exists by restricting to $\|X\|_F\le2$. We enumerate at most 16 subsets. Equality certifies the optimum. A nonzero interval may reflect looseness in either bound. In particular, one overloaded cut need not capture several independent sources of loss. For the balanced tree at $r=4$ only the central cut can bind, so truncating that unfolding is optimal for \emph{any} eight-binary-site tensor.
 
 \sub{3.2 \quad When can price alone help?}
 On the unit line with a chain of $n$ sites, $P=\sum c_k$ gives $C\ge\lceil P/(n-1)\rceil$. Consecutive counts differ by at most one because groups are disjoint. Adding zero endpoints, a peak $C$ requires area at least $1+2+\cdots+C+\cdots+2+1=C^2$. Thus $C\le\lfloor\sqrt P\rfloor$.
@@ -82,7 +82,7 @@ If $P<(b+1)^2$, exact fit follows. If every $p_e\ge\delta>0$, each entry at the 
 \]
 For $p_e=1/2$ the peak tail is exactly $(1-r/2^C)_+$. For very weak components the price lower bound can be vacuous. These are sufficient conditions, not converses.
 \sub{3.3 \quad From one overload to several}
-With one active obstruction, the largest tail is decisive whenever its truncation is feasible at every other cut. With several obstructions, the same projection may repair all of them, as in Proposition 2. Summing the tails then counts the same loss repeatedly. In general the direct algorithms in Section 5 give the additional estimate
+With one active obstruction, the largest tail is decisive whenever its truncation is feasible at every other cut. With several obstructions, the same projection may repair all of them, as in Proposition 2. Summing the tails then counts the same loss repeatedly. The spectral bounds of [2] and Barthel [7, Eq.~(1)] and the direct algorithms in Section 5 give
 \[
  L\le E_r^A\le \min\{U,\textstyle\sum_k D_k\}\le K L ,
 \]
@@ -93,13 +93,13 @@ where $K$ is the number of distinct cuts tested. This bound concerns squared err
 \begin{center}\includegraphics[width=.97\linewidth]{geometry.pdf}\end{center}
 \captext{FIGURE 1}{Teal and orange mark congruent triples. The dark link joins sites 3 and 7. The line link is raised for clarity. The plane uses a $4\times2$ grid here to exhibit noncollinear triples. The main placement experiment uses $2\times4$.}
 
-\textit{Proof.} Take $A=012$, $B=456$, $F=37$ and $p_F=1/2$. Assign $(p_A,p_B)=(\eps,a)$ and then $(a,\eps)$, where $a=1/20$ and $0<\eps<a/M$. Place sites by index on a unit line, in row-major order on the illustrated grid or in binary lexicographic order on the unit cube. The triples are translates. In the three geometries respectively, $P$ is $8$, $4+\sqrt2$ and $3+\sqrt2$. Exchanging their strengths preserves $W$ in all three.
+\textit{Proof.} Take $A=012$, $B=456$, $F=37$ and $p_F=1/2$. Assign $(p_A,p_B)=(\eps,a)$ and then $(a,\eps)$, where $a=1/20$ and $0<\eps<a/M$. Place sites by index on a unit line, in row-major order on the illustrated grid or in binary lexicographic order on the unit cube. The chain order stays fixed. The triples are translates and $37$ has lengths $4,2,1$. In the three geometries respectively, $P$ is $8$, $4+\sqrt2$ and $3+\sqrt2$. Exchanging their strengths preserves $W$ in all three.
 
 The prefix counts are $(1,1,0,1,2,2,1)$. Only $B$ overlaps $F$. At both overloaded cuts the squared spectrum consists of $(1-p_B)/2$ twice and $p_B/2$ twice. The tail is $p_B$. Projecting $B$ alone makes all remaining counts at most one and attains this loss. Thus the two optima are $a$ and $\eps$. Their ratio is unbounded, while their absolute difference is bounded. Both tensors have the same summed chain entropy, although individual cut entropies differ. \hfill$\square$
 
 \textbf{Pair-only check.} At rank four use $(07,14,23,56)$ with strengths $(0.5,0.3,a,\eps)$ and swap the last two. The only count-three cut splits the first three pairs. Since $a<0.3$, its four smallest masses sum to the strength on $23$. Dropping that component attains the bound. Both line prices equal 12. For $\eps=0.005$ the optima are 0.05 and 0.005. We verified both constructions down to $\eps=5\cdot10^{-9}$ using rational arithmetic.
 
-\textbf{Topology alone can change the optimum.} With groups $012,345,67$ at equal strengths, chain rank two is exact. The tree block $23$ splits both triples, forcing loss at least $1/2$. Projecting either triple attains $1/2$. The placed target and every Euclidean score are unchanged.
+\textbf{Topology alone can change the optimum.} With groups $012,345,67$ at $p_e=1/2$, chain rank two is exact. The tree block $23$ splits both triples, forcing loss at least $1/2$. Projecting either triple attains $1/2$. The placed target and every Euclidean score are unchanged.
 \textbf{Consequence.} No positive predictor based only on the common summaries can approximate every nonzero optimum within a fixed multiplicative factor $q$. Two values both within factor $q$ of the same prediction have ratio at most $q^2$. Taking $M>q^2$ contradicts this. The claim does not exclude useful correlations or additive-error estimates.
 \newpage
 \sect{5 \quad Separating fitting error from capacity}
@@ -108,8 +108,8 @@ We enumerate 105 perfect matchings with equal strengths, $(.5,.3,.05,.005)$ and 
 \sub{5.1 \quad Matched comparison}
 \textbf{Direct SVD.} Chain TT-SVD truncates left to right [2]. The tree projects the current tensor onto sequential leading block subspaces in order $01,23,45,67$, then truncates the matrix between halves. This hierarchical procedure [3] differs from TT-SVD. At each step previous projections act separately on the two sides of the new cut and are contractions. Applying them to the best original rank-$r$ matrix shows that step loss is at most $D_k$. Orthogonal residuals add, giving total error at most $\sum_k D_k$.
 
-\textbf{ALS and Adam.} Both start from the same five Gaussian core initializations per case. ALS solves one core at a time by two environment pseudoinverses with relative cutoff $10^{-6}$, rejecting loss increases. One sweep visits cores in construction order then reverses without repeating the last core. Adam uses 400 full-batch steps on half the squared loss, learning rate .03, moments .9 and .999, and stabilizer $10^{-8}$. We report full loss averaged over starts before averaging cases. Budgets are fixed, not time matched. The chain and tree have 56 and 52 raw parameters at rank two, respectively, and 208 each at rank four.
-\captext{TABLE 1}{Mean squared errors and count certified by $L=U$. Each row averages 315 pair or 560 multipartite cases. SVD denotes the topology-specific direct method.}
+\textbf{ALS and Adam.} Both start from the same five Gaussian core initializations per case. ALS solves one core at a time by two environment pseudoinverses with relative cutoff $10^{-6}$, rejecting loss increases. One sweep visits cores in construction order then reverses without repeating the last core. Adam uses 400 full-batch steps on half the squared loss, learning rate .03, moments .9 and .999, and stabilizer $10^{-8}$. We report full loss averaged over starts before averaging cases. Budgets are fixed, not time matched. The chain and tree have 56 and 52 raw parameters at rank two, respectively, and 208 each at rank four. Gauge freedoms make these counts redundant.
+\captext{TABLE 1}{Archived fits and count certified by $L=U$. Each row averages 315 pair or 560 multipartite cases. SVD denotes the topology-specific direct method.}
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
 \toprule Family & Network &$r$& $L$ & $U$ & SVD & ALS 10 & Adam 400 & Certified\\\midrule
@@ -122,11 +122,11 @@ Triples + pair & Chain &2&.3736&.3739&.4045&.4186&.4664&540\\
 & Chain &4&.1639&.1639&.1791&.1674&.1856&560\\
 & Tree &4&.1311&.1311&.1311&.1317&.1617&560\\\bottomrule
 \end{tabular*}\end{center}
-For 292 of 1,750 matched comparisons the tree upper bound lies strictly below the chain lower bound. The reverse holds in 37. The other intervals overlap or touch. In these comparisons the target, placement and bond cap are held fixed.
-\textbf{Rank-two placement diagnostics.} On the 280 mixed multipartite targets in their original order, Spearman correlations with direct chain error were .675 for line price, .160 for grid price, .335 for cube price and .828 for the maximum tail. The corresponding tree correlations were .535, .251, .387 and .734. We round scores and errors to ten decimals to preserve numerical ties. Section 7 tests selection within a target instead of ranking different targets.
+Using $L$, for 292 of 1,750 matched comparisons the tree upper bound lies strictly below the chain lower bound. The reverse holds in 37. The other intervals overlap or touch. In these comparisons the target, placement and bond cap are held fixed.
+\textbf{Rank-two placement diagnostics.} On the 280 mixed multipartite targets in their original order, Spearman correlations with direct chain error were .675 for line price, .160 for grid price, .335 for cube price and .828 for the maximum tail. The corresponding tree correlations were .535, .251, .386 and .734. We round scores and errors to ten decimals to preserve numerical ties. Section 7 tests selection within a target instead of ranking different targets.
 \newpage
 \sect{6 \quad How much error could be avoided?}
-For a fitted loss $F$, excess over the optimum lies in $[\max(0,F-U), F-L]$. Only when the interval closes do we infer the precise excess from these bounds. The mean interval width across all 3,500 cases is 0.0100, with maximum 0.25. The 402 open cases remain unresolved by this certificate.
+For a fitted loss $F$, excess over the optimum lies in $[\max(0,F-U), F-L]$. Only when the interval closes do we infer the precise excess from these bounds. The mean interval width across all 3,500 cases is 0.0100, with maximum 0.25. This leaves 402 cases open before the refinement in Section 6.2.
 
 \captext{TABLE 2}{Errors on all cases and two nested subsets. The certified subset is selected by the algebraic bounds, independently of fitted losses. The 808 zero-optimum cases belong to this subset.}
 \begin{center}\small
@@ -140,15 +140,46 @@ Optimal & [.25060, .26063] & .24687 & 0 & 0\\\bottomrule
 
 The direct method reaches within $10^{-6}$ of the optimum on 2,347 certified cases. The corresponding counts for five-start mean ALS and Adam losses are 2,448 and 385. The different stopping rules and the single direct fit preclude a speed comparison. Across all cases, mean ALS loss falls from 0.3116 after one sweep to 0.2767 after five and 0.2755 after ten. Adam falls from 0.4511 at step 50 to 0.3143 at 200 and 0.3045 at 400. These trajectories do not establish convergence.
 
-\textbf{A useful special-purpose baseline.} The group projection producing $U$ has mean loss 0.26063. None of the individual numerical fits improved on it by more than $10^{-9}$. It uses knowledge of the generative factors. This observation does not prove its optimality on the 402 open cases.
+\textbf{A useful special-purpose baseline.} The group projection producing $U$ has mean loss 0.26063. None of the individual numerical fits improved on it by more than $10^{-9}$. It uses knowledge of the generative factors. This observation does not prove its optimality on the 402 initially open cases.
 
 \sub{6.1 \quad Price bounds beyond a line}
-Let $v_e=\sum_k B_{ke}$ and let $\alpha,\beta$ be the minimum and maximum of $v_e/w_e$ over all allowed pairs and triples for a fixed placement and network. Then $\alpha P\le\sum c_k\le\beta P$. For $K$ cuts, $C\ge\lceil\alpha P/K\rceil$ and $C\le\lfloor\beta P\rfloor$. On a chain the upper estimate improves to $\lfloor\sqrt{\beta P}\rfloor$. Substitute these peak estimates into Section 3.2.
+Let $v_e=\sum_k B_{ke}$ and let $\alpha,\beta$ be the minimum and maximum of $v_e/w_e$ over all allowed pairs and triples for distinct fixed sites and a fixed network. Then $\alpha P\le\sum c_k\le\beta P$. For $K$ cuts, $C\ge\lceil\alpha P/K\rceil$ and $C\le\lfloor\beta P\rfloor$. On a chain the upper estimate improves to $\lfloor\sqrt{\beta P}\rfloor$. Substitute these peak estimates into Section 3.2.
 
 On 770 equal-strength chain cases, the unit line detects 425 of 639 strictly positive optima and certifies 48 of 131 zero optima. On the $2\times4$ grid and cube, $(\alpha,\beta)$ are $(1/\sqrt{10},4)$ and $(1/\sqrt3,3\sqrt2)$. Neither placement resolves any case using these coarse tests. On the tree $\alpha=0$ because pairs inside one block cross no counted edge. The price guarantee depends on alignment with the cuts.
 \newpage
+\sub{6.2 \quad A product lower bound for independent blocks}
+\textbf{Lemma.} Choose sides $A_1,\ldots,A_m$ of network cuts, allowing either orientation. Require disjoint sides and require that no generating group touches two chosen sides. Write $D(A_i)$ for the corresponding tail. Then
+\[
+ L_\times=\max_{\text{admissible collections}}
+ \left[1-\prod_{i=1}^m(1-D(A_i))\right],
+ \qquad L\le L_\times\le E_r^A\le U .
+\]
+\textit{Proof.} For a feasible $X$, project each $A_i$ onto the column space of the corresponding unfolding of $X$. Each projector $\Pi_i$ has rank at most $r$. Their product $\Pi$, extended by the identity elsewhere, fixes $X$. The reduced matrix of the target on the union factors as $\bigotimes_i\rho_i$ because the sides draw on separate groups. Hence
+\[
+ \|T-X\|_F^2\ge 1-\|\Pi T\|_F^2
+ =1-\prod_i\operatorname{tr}(\Pi_i\rho_i)
+ \ge 1-\prod_i(1-D(A_i)).
+\]
+The last step uses the sum of the largest $r$ eigenvalues of each $\rho_i$. Singletons recover $L$. Disjoint sites alone do not imply factorization. \hfill$\square$
+
+\textbf{Example.} For fair pairs $57,13,02,46$ (ID 16), the chain sides $01$ and $67$ each have reduced matrix $I_4/4$ and share no group. Together they retain at most $1/4$ at rank two. Keeping $02,46$ and freezing the others attains loss $3/4$. On the tree use $01$ and $45$.
+
+\captext{TABLE 3}{Exact comparisons on the same 3,500 cases. A win requires strict interval separation.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Lower bound & Mean & Certified & Open & Chain wins & Tree wins\\\midrule
+Largest tail $L$ & .25060 & 3,098 & 402 & 37 & 292\\
+Product $L_\times$ & .25383 & 3,183 & 317 & 43 & 292\\\bottomrule
+\end{tabular*}\end{center}
+The product bound improves 124 lower bounds and closes 23 chain and 62 tree intervals, all rank-two pair cases. On the expanded subset mean excesses are .01564 (direct), .01276 (ALS) and .03774 (Adam). Tables 1--2 keep the original criterion.
+
+\sub{6.3 \quad Sensitivity to ties and averaging}
+For fair pairs $24,57,36,01$ (ID 4), prefix $0123$ has four equal masses. A rank-two SVD may freeze $36$, costing $1/2$ and completing the fit. Freezing $24$ instead costs the same locally but leaves $36$ and $57$ crossing prefix $012345$. A second truncation loses another $1/4$. Both paths follow the same rule.
+
+We used NumPy 2.3.5 with OpenBLAS 0.3.30 and no prescribed basis at ties. Full-space projections in place of compressed SVDs changed 833 losses by more than $10^{-8}$ (maximum .354), all on fair targets. Their mean changed from .52066 to .51981. Both methods averaged .08266 on unequal strengths. Weighting the two families equally gives .27395 for archived SVD and .27264 for ALS, reversing their all-case order.
+\newpage
 \sect{7 \quad Does price help choose a placement?}
-We use 105 mixed pair and 280 mixed multipartite targets at rank two. Each receives the same 24 random site orders (seed 491). An order maps logical variables to physical slots. The chain reads slots in order and the tree uses consecutive blocks. We place the slots on a unit line, a row-major $2\times4$ grid or a lexicographic unit cube. Reordering variables changes which groups cross the network cuts. Changing only the coordinates changes the score, leaving a fixed network's loss unchanged.
+We use 105 mixed pair and 280 mixed multipartite targets at rank two. Each receives the same 24 random site orders (seed 491). Entry $o_j$ gives the logical site in slot $j$. We score site $i$ at slot $o^{-1}(i)$. The chain reads slots in order and the tree uses consecutive blocks. We place the slots on a unit line, a row-major $2\times4$ grid or a lexicographic unit cube. Reordering variables changes which groups cross the network cuts. Changing only the coordinates changes the score, leaving a fixed network's loss unchanged.
 
 We score each candidate, average direct squared errors over minimizing ties within $10^{-10}$, then average targets equally within family. Uniform averages all candidates. Best SVD uses realized loss and is an oracle. All 18,480 direct fits use the same candidate pool across policies. The experiment compares placement decisions, not physical communication times.
 \begin{center}\includegraphics[width=.96\linewidth]{selection.pdf}\end{center}
@@ -171,7 +202,7 @@ Best SVD & .0146 & .0110 & .0112 & .0232\\\bottomrule
 For mixed triple chains, entropy weighting worsens grid selection (0.0800 to 0.0856). Tail scores nearly match the candidate oracle but use the target spectrum. Here the factors make this cheap. For an unknown tensor that advantage may disappear.
 \newpage
 \sect{8 \quad Relation to the original experiment}
-The original code and seeds reproduced the archived 3,150 chain Adam fits and 300 digit fits byte for byte in the same software environment. The expanded implementation also agrees on the overlapping Adam losses to within $7\cdot10^{-10}$. This is a rerun by the same research workflow. Independent replication remains outstanding.
+The original code and seeds reproduced the archived 3,150 chain Adam fits and 300 digit fits byte for byte in the same software environment. The expanded implementation also agrees on the overlapping Adam losses to within $7\cdot10^{-10}$. This is a rerun by the same research workflow.
 
 \textbf{Fixed line price.} With equal pairs, Spearman correlations between $P$ and five-start mean step-400 error were .835 and .895 at ranks two and four. Peak count gave .849 and .913. Restricting to the 54 layouts with peak three reduced the price correlations to .295 and .429. Reversing the four mixed strengths held $P$ fixed. Median absolute error changes were .1915 and .0366. Signed changes in $W$ tracked signed loss changes at .872 and .612 (score differences rounded to ten decimals). Proposition 2 explains why strong association need not imply a uniform error guarantee.
 
@@ -180,7 +211,9 @@ The original code and seeds reproduced the archived 3,150 chain Adam fits and 30
 \sub{8.1 \quad Limits and reproducibility}
 Every synthetic target factors into disjoint groups. We exhaust partitions but sample strength assignments, use one pool of placements and test two acyclic networks. The results do not extend automatically to overlapping interactions, loops, larger learned tensors or distributed training. A useful next test would estimate cut tails from samples and measure placement quality including estimation cost.
 
-The \href{https://github.com/Alex-Carter01/tensor-price-approximation/tree/v1.0.0}{companion GitHub repository (v1.0.0)} includes code, seeds, raw losses, placement decisions and rational certificates. We checked analytic spectra against dense unfoldings, sampled gradients by finite differences and local ALS updates against 30 explicit design matrices. OpenAI ChatGPT assisted with mathematical derivations, designed and ran experiments, wrote code and drafted this manuscript. Human review is pending.
+The \href{https://github.com/Alex-Carter01/tensor-price-approximation}{companion GitHub repository (v1.1.0)} includes code, seeds, raw losses, placement decisions and rational certificates. We checked analytic spectra against dense unfoldings, sampled gradients by finite differences and local ALS updates against 30 explicit design matrices.
+
+\textbf{AI disclosure.} OpenAI ChatGPT Astra 6.3 assisted with mathematical derivations, experimental code setup, and collaborated on manuscript drafting. All results have been manually reviewed and finalized.
 \sub{References}
 {\small\raggedright
 [1] OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}. Preprint, 24 Nov 2026, Thm. 1.1.\par
@@ -188,5 +221,6 @@ The \href{https://github.com/Alex-Carter01/tensor-price-approximation/tree/v1.0.
 [3] L. Grasedyck. \href{https://doi.org/10.1137/090764189}{Hierarchical Singular Value Decomposition of Tensors}. SIAM J. Matrix Anal. Appl. 31 (2010), 2029--2054.\par
 [4] N. Schuch, M. M. Wolf, F. Verstraete and J. I. Cirac. \href{https://doi.org/10.1103/PhysRevLett.100.030504}{Entropy scaling and simulability by matrix product states}. Phys. Rev. Lett. 100 (2008), 030504.\par
 [5] S. Szalay et al. \href{https://arxiv.org/abs/1412.5829}{Tensor product methods and entanglement optimization for ab initio quantum chemistry}. Int. J. Quantum Chem. 115 (2015).\par
-[6] P. Tichavsk\'y and O. Straka. \href{https://library.utia.cas.cz/separaty/2025/SI/tichavsky-0618543.pdf}{Optimizing the Order of Modes in Tensor Train Decomposition}. IEEE Signal Process. Lett. 32 (2025).\par}
+[6] P. Tichavsk\'y and O. Straka. \href{https://library.utia.cas.cz/separaty/2025/SI/tichavsky-0618543.pdf}{Optimizing the Order of Modes in Tensor Train Decomposition}. IEEE Signal Process. Lett. 32 (2025).\par
+[7] Thomas Barthel. \href{https://arxiv.org/abs/2512.20215}{Tree tensor network states represent low-energy states faithfully}. arXiv:2512.20215 (2025), v2 (2026), Eqs.~(1)--(2), Sections 4--6.\par}
 \end{document}

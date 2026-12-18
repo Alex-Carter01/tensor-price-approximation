@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.aux
+*.log
+*.out
+.env*
+research/geometry.pdf
+research/selection.pdf

@@ -1,0 +1,33 @@
+# Euclidean tensor price and finite-rank approximation
+**Findings from revision 2 · 17 December 2026 · Unreviewed**
+
+A scalar price can help choose a layout when the geometry follows the network. It cannot reliably determine how much error a constrained network must incur. The cut spectra give stronger information.
+
+## Four questions
+
+1. **Can equal prices hide arbitrarily different errors?** Yes, in ratio. At bond dimension two, put triples on sites 012 and 456, and a balanced pair on 37. Give the triples strengths ε and 0.05, then exchange them. Only 456 overlaps the pair in chain order. The optimal squared errors are exactly 0.05 and ε. This remains true for every positive ε below 0.05. Normalized absolute errors stay bounded.
+2. **Does entropy weighting fix this?** No. The two triples are translations on the line, rectangular grid and cube used in Proposition 2. Their exchange preserves the weighted score, all cut ranks and summed chain entropy. Individual cut spectra change. No predictor using only these joint summaries has a uniform multiplicative guarantee.
+3. **What part of the spectrum matters?** At each cut, add the squared singular values beyond the allowed rank. The largest such tail is unavoidable. If discarding one component relieves several cuts, paying for it once can suffice. The sum of tails is a constructive upper bound and can double-count losses.
+4. **When does price bound error?** For disjoint groups on a unit chain, the peak number of crossing groups lies between the ceiling of price divided by the number of cuts and the floor of its square root. A sufficiently low price guarantees exact fit. A lower bound on component strength can turn a high price into a positive minimum error. With equal strengths, these tests identified 425 of 639 positive-error chain cases and 48 of 131 zero-error cases. The coarse grid and cube versions resolved none.
+
+## What was run
+
+The original 3,150 training records and 300 classification records were reproduced byte for byte with the original code and environment. The expanded study uses 875 specifications, two networks and two rank caps. Each of the 3,500 cases has one direct fit and five matched starts each for ALS and Adam. The original pair-chain cases overlap the expanded study.
+
+| Method | Mean loss, all 3,500 | Mean excess, 3,098 certified | Mean loss, 808 with zero optimum |
+|---|---:|---:|---:|
+| TT-SVD or hierarchical SVD | 0.27538 | 0.01442 | 0.00000 |
+| ALS, 10 sweeps | 0.27548 | 0.01301 | 0.00088 |
+| Adam, 400 steps | 0.30454 | 0.03826 | 0.02736 |
+
+Loss means squared error on a complete unit-norm tensor. A factor-aware projection averaged 0.26063 and the mean lower bound was 0.25060. The two certificates coincide in 3,098 cases (88.5%). The remaining 402 have unresolved optima under this test. The optimizer comparison uses fixed budgets and does not measure speed. The smaller mean excess for ALS applies to the certified subset.
+
+Among 1,750 comparisons, bounds establish strictly lower optimal error for the tree in 292 and for the chain in 37. An overlap of bounds is inconclusive. At rank four only the central tree cut can bind. This is one reason to avoid extrapolating the tree result to larger tensors.
+
+## Choosing placements
+
+For each of 385 mixed targets and both networks, we tested 24 common random orders at rank two, giving 18,480 direct decompositions. On multipartite chains the uniform mean error was 0.09162. Choosing by grid, cube or line price gave 0.07996, 0.07639 and 0.03253. Weighted line price gave 0.01604. The sum of cut tails gave 0.01144, close to the best available 0.01121. The spectral selectors use known factors. Changing coordinates alone leaves a given network's loss unchanged.
+
+## Interpretation
+
+The result is strongest as a mathematical counterexample and small benchmark. It does not show that Euclidean price improves LLM training, hardware placement or generalization. Digit classification still yielded a weak entropy correlation of 0.194. The next practical test would estimate cut tails using a limited sample, then compare the achieved error and total selection cost on unseen tensors. Independent review of the proofs and implementation remains outstanding.

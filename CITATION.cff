@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research software and its accompanying preprint if you use the experiments."
+title: "Euclidean tensor price and finite-rank approximation"
+type: software
+authors:
+  - family-names: Carter
+    given-names: Alexander
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0003-2822-6044"
+    email: alexjcarter@gmail.com
+keywords:
+  - tensor networks
+  - numerical analysis
+  - low-rank approximation
+  - tensor trains
+repository-code: "https://github.com/Alex-Carter01/tensor-price-approximation"

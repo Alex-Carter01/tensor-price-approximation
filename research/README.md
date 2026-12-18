@@ -1,0 +1,29 @@
+# Tensor price supplement · revision 2
+
+Run from this directory with Python 3.12.16 and the versions in v1/requirements.txt. The original archive contents remain in v1. Reproduction overwrites result files in this working copy. Use a separate extraction for comparisons. PDF compilation uses a standard TeX Live installation with Latin Modern, amssymb, booktabs, fancyhdr, geometry, graphicx, hyperref and xcolor.
+
+## Quick checks using supplied outputs
+
+    python -m pip install -r v1/requirements.txt
+    python test_local.py
+    python verify.py
+    python bounds.py
+    cd .. && make figures && cd research
+    cd .. && make paper
+
+## Full CPU rerun
+
+    bash run.sh
+
+The eight main jobs run concurrently. To run sequentially remove both the background ampersand and the pids+= line from run.sh. Floating point trajectories and bases chosen at repeated singular values can depend on BLAS, platform and library versions. The byte comparison in verify.py targets the archived environment. A byte mismatch elsewhere merits numerical inspection. No network or GPU is required after installation.
+
+## Files and conventions
+
+- v1 holds the original scripts, README and results. repro contains the fresh original-run tables. The expansion reuses v1/train.py for matchings, angles and chain Adam.
+- experiment.py generates products, scores, cut spectra, certificates, direct decompositions and matched ALS and Adam runs. Files named family_rank_tree.csv contain five rows per specification. Family triple means two triples and one pair. Tree 0 denotes a chain and 1 a balanced tree. Read edges, profile and tails as space-separated strings. Cut order is prefixes of lengths 1 to 7 or blocks 01, 23, 45, 67 and 0123. The field id is scoped to family. Shared initializations use seeds 0 through 4. Each random core of shape a by b by c has entry standard deviation 1/sqrt(bc), with the first two dimensions flattened. Rotations use v1 seed 147. The triple angles are the two stored angles and their sum. Mixed multipartite assignments use seed 332.
+- In each raw row svd is a repeated deterministic direct loss. loss0 through loss400 refer to Adam. als1, als5 and als10 count sweeps. lower is the largest discarded mass. drop is the group projection upper bound. volume and entropy sum crossing counts and entropy over actual architecture cuts. Weighted coordinate scores begin with w.
+- verify.py recomputes bounds with exact rational strengths. cases.csv combines five starts and adds exact (1 if the bounds coincide), lo and hi as rational strings and best as the lowest feasible loss found including projection. The averaged seed field has no analytical use. examples.csv checks the two propositions numerically. test_local.py independently constructs all 30 local least-squares design matrices at a test initialization. bounds.py tests geometry bounds and counts strict topology differences. results.txt records these checks.
+- placement.py creates orders.txt, placement.csv and selection.csv. Order entries give the logical variable at each physical slot. Score ties within 1e-10 receive equal weight. random is the uniform average. svd is the best direct fit in that pool. A policy mean is the unweighted mean of error within group and tree. The grid is row-major 2 by 4. The extra tall grid in examples.csv and Figure 1 is 4 by 2.
+- figures.py generates both included vector figures. ../paper/paper.tex is the editable paper. ../FINDINGS.md summarizes the conclusions.
+
+The original and revised studies share data and code. This is a reproducibility check within the same workflow, not an independent replication.

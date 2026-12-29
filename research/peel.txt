@@ -1,0 +1,21 @@
+Rank-two cases 1750 product 1440 peel 1670 either 1670 open 80
+            product      peel      certified     
+                sum size  sum size       sum size
+group  tree                                      
+pair   0        278  315  315  315       315  315
+       1        173  315  283  315       283  315
+triple 0        540  560  560  560       560  560
+       1        449  560  512  560       512  560
+Open cases by strengths {('pair', 1, 0): 32, ('triple', 1, 0): 48}
+Mean lower bound 0.2549055571428571 mean upper 0.26062934285714284 chain and tree wins [75, 298] widest interval 0.25
+Mean excess on certified cases {'svd': 0.0146, 'als10': 0.01505, 'loss400': 0.04457}
+All 3,500 cases certified 3413
+Rank-four cases open 7
+pair layouts 105 peelable at all strengths: chain/tree [105, 41]
+triple layouts 280 peelable at all strengths: chain/tree [280, 232]
+Rank four, chain 05,14,23,67, p=1/2: optimum 0.5, whole groups 0.5
+Rank four, chain 05,14,23,67, p=1/10: optimum 0.028, whole groups 0.1
+Rank four, chain 05,14,23,67, p=1/100: optimum 0.000298, whole groups 0.01
+Rank four, tree 014,256,37, p=1/2: optimum 0.5, whole groups 0.5
+Rank four, tree 014,256,37, p=1/10: optimum 0.028, whole groups 0.1
+Rank four, tree 014,256,37, p=1/100: optimum 0.000298, whole groups 0.01

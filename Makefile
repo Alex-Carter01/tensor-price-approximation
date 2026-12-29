@@ -1,4 +1,4 @@
-.PHONY: install test verify reproduce figures paper
+.PHONY: install test verify reproduce figures paper lean
 export OPENBLAS_NUM_THREADS=1
 export MPLBACKEND=Agg
 
@@ -14,3 +14,5 @@ figures:
 	cd research && python figures.py && mv geometry.pdf selection.pdf ../paper/
 paper:
 	cd paper && pdflatex -halt-on-error -interaction=nonstopmode paper.tex && pdflatex -halt-on-error -interaction=nonstopmode paper.tex
+lean:
+	cd lean && lake exe cache get && lake build && lake env lean Axioms.lean

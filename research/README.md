@@ -1,4 +1,4 @@
-# Tensor price supplement · revision 3
+# Tensor price supplement · revision 4
 
 Run from this directory with Python 3.12.16 and the versions in v1/requirements.txt. The original archive contents remain in v1. Reproduction overwrites result files in this working copy. Use a separate extraction for comparisons. PDF compilation uses a standard TeX Live installation with Latin Modern, amssymb, booktabs, fancyhdr, geometry, graphicx, hyperref and xcolor.
 
@@ -9,6 +9,7 @@ Run from this directory with Python 3.12.16 and the versions in v1/requirements.
     python verify.py
     python bounds.py
     python extension.py
+    python peel.py
     cd .. && make figures && cd research
     cd .. && make paper
 
@@ -28,6 +29,10 @@ The eight main jobs run concurrently. To run sequentially remove both the backgr
 - figures.py generates both included vector figures. ../paper/paper.tex is the editable paper. ../FINDINGS.md summarizes the conclusions.
 
 The original and revised studies share data and code. This is a reproducibility check within the same workflow, not an independent replication.
+
+## Revision 4 additions
+
+Run `python peel.py >peel.txt` after extension.py. It uses exact fractions for all rank-two certificates. peel.csv joins on group, tree and id at rank two. hi is the whole-group error, product repeats the product-bound result, peel records whether Theorem 2 applies, and cuts lists the sites on one side of each cut that the certificate keeps. An empty cuts field with peel true means that no cut is needed. certified is true if either test succeeds. The script also checks the rank-four example of Section 4.1. The Lean proof is in ../lean.
 
 ## Revision 3 additions
 

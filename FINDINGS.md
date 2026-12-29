@@ -1,7 +1,11 @@
 # Euclidean tensor price and finite-rank approximation
-**Findings from revision 3 · 17 December 2026 · Not peer reviewed**
+**Findings from revision 4 · 28 December 2026 · Not peer reviewed**
 
 A scalar price can help choose a layout when the geometry follows the network. It cannot reliably determine how much error a constrained network must incur. The cut spectra give stronger information.
+
+## The optimal error at bond dimension two
+
+On a chain of any length, the best approximation of bond dimension two keeps a set of shared bits whole and projects the others onto their larger component. This holds for every group size and every strength up to one half. The proof sweeps along the chain and is formalized in Lean for real tensors. It fails at bond dimension four: three equal pairs crossing one cut have optimal error 3p²−2p³, while the best choice of whole groups costs p. On trees we have a certificate that covers many cases, and the general question is open.
 
 ## Four questions
 
@@ -20,9 +24,9 @@ The original 3,150 training records and 300 classification records were reproduc
 | ALS, 10 sweeps | 0.27548 | 0.01301 | 0.00088 |
 | Adam, 400 steps | 0.30454 | 0.03826 | 0.02736 |
 
-Loss means squared error on a complete unit-norm tensor. A factor-aware projection averaged 0.26063 and the mean lower bound was 0.25060. The two certificates coincide in 3,098 cases (88.5%). Requiring selected cut sides to touch separate generating groups lets us multiply their retained masses. This raises the mean lower bound to 0.25383 and certifies 3,183 cases, leaving 317 open. On these 3,183 cases the direct, ALS and Adam excesses are 0.01564, 0.01276 and 0.03774. The optimizer comparison uses fixed budgets and does not measure speed. The smaller mean excess for ALS applies to the certified subset.
+Loss means squared error on a complete unit-norm tensor. A factor-aware projection averaged 0.26063 and the mean lower bound was 0.25060. The two certificates coincide in 3,098 cases (88.5%). Requiring selected cut sides to touch separate generating groups lets us multiply their retained masses. This raises the mean lower bound to 0.25383 and certifies 3,183 cases. Theorems 1 and 2 raise the count to 3,413 and the mean lower bound to 0.25491, leaving 80 equal-strength tree cases at rank two and 7 chain cases at rank four. On the 3,183 3,183 cases the direct, ALS and Adam excesses are 0.01564, 0.01276 and 0.03774. On all 3,413 they are 0.01460, 0.01505 and 0.04457. The optimizer comparison uses fixed budgets and does not measure speed. The smaller mean excess for ALS holds on the first two certified subsets and not on the third.
 
-Among 1,750 comparisons, bounds establish strictly lower optimal error for the tree in 292 and for the chain in 37 under the single-cut test. The product bound raises the chain count to 43 and leaves the tree count unchanged. An overlap of bounds is inconclusive. At rank four only the central tree cut can bind. This is one reason to avoid extrapolating the tree result to larger tensors.
+Among 1,750 comparisons, bounds establish strictly lower optimal error for the tree in 292 and for the chain in 37 under the single-cut test. The product bound raises the chain count to 43 and leaves the tree count unchanged. With the theorems the counts are 298 and 75. An overlap of bounds is inconclusive. At rank four only the central tree cut can bind. This is one reason to avoid extrapolating the tree result to larger tensors.
 
 ## Sensitivity
 
@@ -34,4 +38,4 @@ For each of 385 mixed targets and both networks, we tested 24 common random orde
 
 ## Interpretation
 
-The result is strongest as a mathematical counterexample and small benchmark. It does not show that Euclidean price improves LLM training, hardware placement or generalization. Digit classification still yielded a weak entropy correlation of 0.194. The next practical test would estimate cut tails using a limited sample, then compare the achieved error and total selection cost on unseen tensors. Independent review of the proofs and implementation remains outstanding.
+The results are strongest as an exact theorem for rank-two chains, a mathematical counterexample and a small benchmark. It does not show that Euclidean price improves LLM training, hardware placement or generalization. Digit classification still yielded a weak entropy correlation of 0.194. The next practical test would estimate cut tails using a limited sample, then compare the achieved error and total selection cost on unseen tensors. Lean checks Theorem 1 for real tensors. Independent review of the other proofs and the implementation remains outstanding.
